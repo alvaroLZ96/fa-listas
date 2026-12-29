@@ -1,4 +1,4 @@
-const CACHE = "fa-listas-v1";
+const CACHE = "fa-listas-v2";
 const ASSETS = [
   "./",
   "index.html",

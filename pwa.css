@@ -1,0 +1,33 @@
+/* Ajustes de la PWA sobre app.css (pensada para pantalla de móvil). */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#btn-settings {
+  margin-left: auto;
+  font-size: 18px;
+  line-height: 1;
+  padding: 6px 10px;
+}
+
+main {
+  padding: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.grid {
+  grid-template-columns: 1fr;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+}
+
+.results-bar {
+  flex-wrap: wrap;
+  gap: 8px;
+}

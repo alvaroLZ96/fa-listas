@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FA Listas</title>
+    <meta name="theme-color" content="#0f7b5f" />
+    <link rel="icon" href="icons/icon-32.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="pwa.css" />
+    <script type="module" src="pwa.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">FA Listas</div>
+      <div id="session" class="session" aria-live="polite"></div>
+      <button id="btn-settings" class="ghost" aria-label="Ajustes">⚙</button>
+    </header>
+
+    <main>
+      <section id="settings" class="panel" hidden>
+        <h2>Ajustes</h2>
+        <p class="meta">
+          Pega el id del gist que muestra la pestaña «Móvil» de la extensión del PC. Los datos se descargan de GitHub al abrir la app o al pulsar
+          «Actualizar», y quedan guardados para usarlos sin conexión.
+        </p>
+        <div class="toolbar">
+          <label class="field grow">
+            <span>Id del gist</span>
+            <input id="gist-id" autocomplete="off" spellcheck="false" />
+          </label>
+          <button id="btn-save-settings" class="primary">Guardar</button>
+        </div>
+      </section>
+
+      <section id="viewer" class="tab">
+        <div class="toolbar">
+          <label class="field grow">
+            <span>Lista</span>
+            <select id="list-select"></select>
+          </label>
+          <button id="btn-refresh" class="ghost" data-action>Actualizar</button>
+        </div>
+        <p id="list-meta" class="meta"></p>
+
+        <div class="filters">
+          <input type="search" id="q" placeholder="Buscar por título o director" aria-label="Buscar" />
+          <div class="filter-group">
+            <span class="filter-label">Tipo</span>
+            <div class="chips" id="offer-chips"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Formato</span>
+            <div class="chips" id="type-chips"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Plataformas</span>
+            <div class="chips" id="platform-chips"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Géneros</span>
+            <div class="chips" id="genre-chips"></div>
+          </div>
+          <label class="check small"><input type="checkbox" id="chk-only-available" /> Ocultar las que no están en ninguna plataforma</label>
+        </div>
+
+        <div class="results-bar">
+          <p id="results-count" class="meta"></p>
+          <label class="sort">
+            Ordenar por
+            <select id="sort"></select>
+          </label>
+        </div>
+        <ul id="results" class="grid"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+    </main>
+
+    <div id="error" class="error" role="alert" hidden>
+      <span id="error-text"></span>
+      <div class="error-actions">
+        <button id="btn-dismiss" class="ghost">Cerrar</button>
+      </div>
+    </div>
+  </body>
+</html>
